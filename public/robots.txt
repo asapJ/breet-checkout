@@ -1,0 +1,3 @@
+# Prototype with mock data — kept out of search results on purpose.
+User-agent: *
+Disallow: /

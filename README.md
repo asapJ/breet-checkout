@@ -19,6 +19,36 @@ npm run preview  # serve the production build
 npm run lint     # oxlint
 ```
 
+## Deploy
+
+The site is a static Vite bundle — no server, no environment variables, no
+network calls at runtime. `vercel.json` pins the build:
+
+```json
+{ "framework": "vite", "installCommand": "npm ci",
+  "buildCommand": "npm run build", "outputDirectory": "dist" }
+```
+
+**From the dashboard:** import `asapJ/breet-checkout` at
+[vercel.com/new](https://vercel.com/new). Vercel reads `vercel.json`, so the
+framework, install/build commands and output directory are already set — accept
+the defaults and deploy. Node is pinned to 22.x via `engines` in `package.json`
+(Vite 8 needs ≥ 20.19).
+
+**From the CLI:**
+
+```bash
+npm i -g vercel
+vercel          # preview URL
+vercel --prod   # production
+```
+
+The config also adds long-lived caching for the hashed `/assets/*` files, an
+SPA rewrite so any path serves `index.html`, and `nosniff` /
+`Referrer-Policy` / `Permissions-Policy` headers. `public/robots.txt` keeps
+this mock prototype out of search results; delete that file when you want the
+demo indexed.
+
 ## What's inside
 
 ### Left slab — merchant & order
