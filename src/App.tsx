@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { ArrowUpRight, ShieldCheck, X } from 'lucide-react'
 import { OrderSummary } from './components/OrderSummary'
 import { PaymentPanel } from './components/PaymentPanel'
@@ -179,6 +180,7 @@ export default function App() {
         events={session.events}
         mode={session.mode}
       />
+      <Analytics />
     </div>
   )
 }
